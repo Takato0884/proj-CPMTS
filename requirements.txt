@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1+cu124
+torchvision==0.20.1+cu124
+numpy==1.26.4
+scipy==1.14.1
+scikit-learn==1.6.0
+matplotlib==3.10.0
+# extract_features.py
+timm==0.9.5
+hsemotion==0.3.0
+transformers==4.46.3
+nnAudio==0.3.3
+librosa==0.10.2.post1
+soundfile==0.12.1
+setuptools<81
