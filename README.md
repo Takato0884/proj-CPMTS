@@ -96,3 +96,7 @@ and 7, so it needs no separate step.
   (`train.py --seed`) and the choice of stimuli in Fig. 6.
 - The temperatures are fitted to convergence: Temp. minimizes the cross-entropy; CPMTS takes the
   smallest temperature at which the CPM gap is zero.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The datasets are not covered by it.
