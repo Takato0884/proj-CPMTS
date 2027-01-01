@@ -4,13 +4,18 @@ set -euo pipefail
 cd "$(dirname "$0")"
 PYTHON=${PYTHON:-python}
 
-for domain in face music speech; do
+# IEMOCAP (speech) is optional: it is used only when data/speech or raw-data/speech exists.
+domains="face music"
+if [ -d data/speech ] || [ -d raw-data/speech ]; then
+    domains="$domains speech"
+fi
+for domain in $domains; do
     if [ ! -f data/$domain/features.json ]; then
         $PYTHON src/create_dataset.py --domain $domain
         $PYTHON src/extract_features.py --domain $domain
     fi
 done
-$PYTHON src/train.py --domain face music speech
+$PYTHON src/train.py --domain $domains
 for seed in 43 44 45 46; do
     $PYTHON src/train.py --method ce --seed $seed
 done

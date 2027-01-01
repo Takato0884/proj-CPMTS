@@ -113,6 +113,9 @@ def main():
     args = parser.parse_args()
     folder = data_io.OUTPUT_DIR / "tables"
     for name in args.table or TABLES:
+        if name == "iemocap" and not args.table and not data_io.has_data("speech"):
+            print("## iemocap\n\nskipped: data/speech is missing\n")
+            continue
         out, lines = TABLES[name]()
         text = "\n".join(lines)
         print(f"## {name}\n\n{text}\n")

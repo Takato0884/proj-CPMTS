@@ -67,6 +67,10 @@ def load_data(domain, dataset, label):
     return Data(domain, dataset, label)
 
 
+def has_data(domain):
+    return (DATA_DIR / domain / "REA.json").exists()
+
+
 def datasets_of(domain):
     """IEMOCAP (speech) has real labels only."""
     return ("REA",) if domain == "speech" else DATASETS

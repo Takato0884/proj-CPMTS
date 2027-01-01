@@ -27,7 +27,27 @@ of its Hugging Face repository.
 
 ## Data
 
-The datasets are distributed separately. Place them as follows:
+The processed face and music datasets (`cpmts-data.zip`, 6.8 MB) are available at
+https://jstorage.app.box.com/s/a4erjktz8hhnxvsvtuvu5o046rih1c0g. The link is protected by a password,
+which is currently given only to the reviewers of the paper. Unzip the archive in the repository root
+so that the files are in `data/face/` and `data/music/`:
+
+```bash
+unzip cpmts-data.zip
+```
+
+The processed data contain the first and second ratings, the true distributions of the synthetic data,
+the cross-validation folds and the stimulus features, so training and evaluation need no raw data.
+Raters are identified only by sequential numbers. See [Data terms of use](#data-terms-of-use).
+
+IEMOCAP (Appendix G) is not included because it is distributed under its own license. It is available
+from its authors (https://sail.usc.edu/iemocap/). It is optional: without `data/speech/`, `run_all.sh`
+skips it together with Table VI and the IEMOCAP numbers of Appendix G.
+
+### Building the datasets from raw data
+
+The raw ratings and stimuli are not distributed at present. `create_dataset.py` and
+`extract_features.py` build `data/` from them, placed as follows:
 
 ```
 raw-data/
@@ -44,10 +64,7 @@ raw-data/
 
 For each rater and stimulus, the earlier `trial` (face) or `round` (music) is the first rating and
 the later one, if any, the second. The rows of `irt/*_pred_probs.csv` are in the order of the rating rows.
-IEMOCAP is available from its authors (https://sail.usc.edu/iemocap/).
-
-`create_dataset.py` and `extract_features.py` write the processed datasets to `data/`. If you have
-`data/` already, skip these two steps.
+If you have `data/` already, skip these two steps.
 
 ## Usage
 
@@ -100,3 +117,15 @@ and 7, so it needs no separate step.
 ## License
 
 The code is released under the MIT License (see `LICENSE`). The datasets are not covered by it.
+
+### Data terms of use
+
+The datasets in `cpmts-data.zip` may be used only for non-commercial academic research and education,
+subject to the following conditions:
+
+- Do not redistribute the datasets or any part of them, in original or modified form, to third
+  parties. Share the download link instead.
+- Do not attempt to identify the raters.
+- Cite the paper in any publication that uses the datasets.
+
+The datasets are provided as is, without warranty of any kind. For other uses, contact the authors.

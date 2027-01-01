@@ -42,7 +42,7 @@ def save(name, numbers, fig=None):
 
 def analyze_trr():
     out = {}
-    for domain in data_io.DOMAINS + ("speech",):
+    for domain in [d for d in data_io.DOMAINS + ("speech",) if data_io.has_data(d)]:
         for dataset in data_io.datasets_of(domain):
             for label in data_io.LABELS:
                 data = data_io.load_data(domain, dataset, label)
@@ -232,6 +232,9 @@ def main():
     args = parser.parse_args()
     for name in COMMANDS if args.target == "all" else [args.target]:
         print(f"[{name}]")
+        if name == "evaluators" and args.target == "all" and not data_io.has_data("speech"):
+            print("skipped: data/speech is missing")
+            continue
         COMMANDS[name]()
 
 
